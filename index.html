@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>软件导航</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,sans-serif;}
+body{
+    background:#f0f4f8;
+    padding:24px 16px;
+}
+.container{
+    max-width:600px;
+    margin:0 auto;
+    gap:12px;
+    display:grid;
+}
+.row-two{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap:12px;
+}
+.item, .item-full{
+    background:#ffffff;
+    padding:16px;
+    text-align:center;
+    border-radius:12px;
+    box-shadow:0 2px 8px #00000011;
+    min-height:60px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+a{
+    font-size:17px;
+    color:#2563eb;
+    text-decoration:none;
+}
+a:active{
+    color:#1d4ed8;
+}
+a:focus-visible{
+    outline:2px solid #2563eb;
+    outline-offset:2px;
+}
+.title{
+    text-align:center;
+    font-size:24px;
+    font-weight:bold;
+    color:#111827;
+}
+.sub-title{
+    text-align:center;
+    font-size:14px;
+    color:#6b7280;
+    margin-bottom:16px;
+    margin-top:4px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <div class="title">软件导航</div>
+    <div class="sub-title"></div>
+
+    <div class="item-full">
+        <a href="https://github.com/ljx4/ljx4" target="_blank" rel="noopener noreferrer">本GitHub仓库</a>
+    </div>
+
+    <div class="row-two">
+        <div class="item">
+            <a href="https://weixin.qq.com/cgi-bin/readtemplate?t=win_weixin" target="_blank" rel="noopener noreferrer">电脑版微信下载</a>
+        </div>
+        <div class="item">
+            <a href="https://web.wechat.com" target="_blank" rel="noopener noreferrer">网页版微信</a>
+        </div>
+    </div>
+
+    <div class="item-full">
+        <a href="https://im.qq.com/pcqq/" target="_blank" rel="noopener noreferrer">电脑版QQ下载</a>
+    </div>
+
+    <div class="row-two">
+        <div class="item">
+            <a href="https://www.douyin.com" target="_blank" rel="noopener noreferrer">抖音网页版</a>
+        </div>
+        <div class="item">
+            <a href="https://www.kuaishou.com" target="_blank" rel="noopener noreferrer">快手网页版</a>
+        </div>
+    </div>
+
+    <div class="row-two">
+        <div class="item">
+            <a href="https://app.bilibili.com/" target="_blank" rel="noopener noreferrer">B站电脑版下载</a>
+        </div>
+        <div class="item">
+            <a href="https://www.bilibili.com" target="_blank" rel="noopener noreferrer">B站网页版</a>
+        </div>
+    </div>
+
+    <div class="row-two">
+        <div class="item">
+            <a href="https://www.doubao.com/" target="_blank" rel="noopener noreferrer">豆包网页版</a>
+        </div>
+        <div class="item">
+            <a href="https://www.4399.com/" target="_blank" rel="noopener noreferrer">4399小游戏</a>
+        </div>
+    </div>
+
+    <div class="row-two">
+        <div class="item">
+            <a href="https://www.tmjiasuqi.com/" target="_blank" rel="noopener noreferrer">TM加速器</a>
+        </div>
+        <div class="item">
+            <a href="https://store.steampowered.com/" target="_blank" rel="noopener noreferrer">Steam官网</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>
