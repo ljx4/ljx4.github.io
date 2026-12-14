@@ -110,9 +110,9 @@ body.dark .theme-slider{background:#14b8a6;}
             <section class="page" id="page2">
                 <div class="item-full"><a href="https://github.com/ljx4/ljx4.github.io" target="_blank">本GitHub仓库</a></div>
                 <div class="row-three">
-                    <div class="item" data-site="https://ljx4.github.io/1"><a href="javascript:void(0)">站点1</a></div>
-                    <div class="item" data-site="https://ljx4.github.io/2"><a href="javascript:void(0)">站点2</a></div>
-                    <div class="item" data-site="https://ljx4.github.io/3"><a href="javascript:void(0)">站点3</a></div>
+                    <div class="item" data-site="https://ljx4.github.io/1" data-repo="https://github.com/ljx4/1"><a href="javascript:void(0)">站点1</a></div>
+                    <div class="item" data-site="https://ljx4.github.io/2" data-repo="https://github.com/ljx4/2"><a href="javascript:void(0)">站点2</a></div>
+                    <div class="item" data-site="https://ljx4.github.io/3" data-repo="https://github.com/ljx4/3"><a href="javascript:void(0)">站点3</a></div>
                 </div>
             </section>
             <section class="page" id="page3">
@@ -232,6 +232,7 @@ const themeButtons=[...document.querySelectorAll('.theme-row button')];
 const themeSlider=document.getElementById('themeSlider');
 const darkMedia=matchMedia('(prefers-color-scheme: dark)');
 let pendingSite=null;
+let pendingRepo=null;
 let theme=localStorage.getItem('nav-theme')||'auto';
 let rememberPage=localStorage.getItem('nav-remember-page')!=='off';
 let savedPage=Number(localStorage.getItem('nav-page'));
@@ -255,15 +256,16 @@ document.querySelectorAll('#page2 .row-three .item').forEach(item=>{
     item.addEventListener('click',e=>{
         e.preventDefault();
         pendingSite=item.dataset.site;
+        pendingRepo=item.dataset.repo||repoUrl;
         modalTitle.textContent='打开 '+item.querySelector('a').textContent;
         modal.classList.add('show');
     });
 });
-openRepo.addEventListener('click',()=>{window.open(repoUrl,'_blank');closeModal();});
+openRepo.addEventListener('click',()=>{window.open(pendingRepo||repoUrl,'_blank');closeModal();});
 openSite.addEventListener('click',()=>{if(pendingSite)window.open(pendingSite,'_blank');closeModal();});
 modalCancel.addEventListener('click',closeModal);
 modal.addEventListener('click',e=>{if(e.target===modal)closeModal();});
-function closeModal(){modal.classList.remove('show');pendingSite=null;}
+function closeModal(){modal.classList.remove('show');pendingSite=null;pendingRepo=null;}
 aboutEntry.addEventListener('click',e=>{e.preventDefault();aboutPanel.classList.add('show');});
 aboutBack.addEventListener('click',()=>aboutPanel.classList.remove('show'));
 
